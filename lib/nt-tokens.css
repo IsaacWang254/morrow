@@ -34,6 +34,38 @@ body[data-surface] {
   --nt-danger-pill: #f6d9d6;
   --nt-shadow: rgba(0, 0, 0, 0.08);
   --nt-rail: 56px;
+
+  /* Type: one family token, two weights, and a scale of roles. Pick a role,
+     never a raw size; 500 is the only emphasis. */
+  --nt-font-sans: "Inter", system-ui, sans-serif;
+  --weight-regular: 400;
+  --weight-strong: 500;
+  --type-display: 1.75rem;
+  --type-display-line: 2rem;
+  --type-display-track: -0.02em;
+  --type-display-lg: 2.25rem;
+  --type-display-lg-track: -0.02em;
+  --type-heading: 1.5rem;
+  --type-heading-line: 2rem;
+  --type-heading-track: -0.01em;
+  --type-title: 1.1875rem;
+  --type-title-line: 1.5rem;
+  --type-title-track: -0.01em;
+  --type-title-sm: 1.0625rem;
+  --type-title-sm-line: 1.5rem;
+  --type-title-sm-track: -0.01em;
+  --type-label: 0.9375rem;
+  --type-label-line: 1.25rem;
+  --type-label-track: -0.005em;
+  --type-body: 0.875rem;
+  --type-body-line: 1.25rem;
+  --type-meta: 0.8125rem;
+  --type-meta-line: 1.25rem;
+  --type-small: 0.75rem;
+  --type-small-line: 1rem;
+  --type-small-track: 0;
+  --type-micro: 0.6875rem;
+  --type-micro-line: 1rem;
 }
 
 html[data-theme$="dark"] body[data-surface] {
