@@ -65,12 +65,11 @@ body {
   display: flex;
   align-items: baseline;
   margin: 0;
-  /* A step under full ink so a 19px/600 task title wins the first glance. */
-  color: color-mix(in srgb, var(--nt-ink) 84%, var(--nt-paper));
-  font-size: 28px;
-  font-weight: 500;
+  color: var(--nt-ink);
+  font-size: var(--type-display);
+  font-weight: var(--weight-regular);
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: var(--type-display-track);
   font-variant-numeric: tabular-nums;
 }
 
@@ -95,12 +94,11 @@ body {
 
 .full-date {
   margin: 0;
-  /* Same ink step as the clock so the date row reads as one quiet line. */
-  color: color-mix(in srgb, var(--nt-ink) 84%, var(--nt-paper));
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.005em;
+  color: var(--nt-ink);
+  font-size: var(--type-label);
+  font-weight: var(--weight-regular);
+  line-height: var(--type-label-line);
+  letter-spacing: var(--type-label-track);
 }
 
 /* ============================================
@@ -114,8 +112,8 @@ body {
   gap: 8px;
   min-height: 22px;
   color: var(--nt-muted);
-  font-size: 13px;
-  line-height: 1.4;
+  font-size: var(--type-meta);
+  line-height: var(--type-meta-line);
   text-align: right;
 }
 
@@ -155,8 +153,8 @@ body {
 }
 
 .weather-temp {
-  color: color-mix(in srgb, var(--nt-ink) 84%, var(--nt-paper));
-  font-weight: 500;
+  color: var(--nt-ink);
+  font-weight: var(--weight-regular);
   font-variant-numeric: tabular-nums;
 }
 
@@ -165,7 +163,8 @@ body {
 }
 
 .weather-error {
-  font-size: 0.82rem;
+  font-size: var(--type-meta);
+  line-height: var(--type-meta-line);
 }
 
 /* ============================================
@@ -206,7 +205,7 @@ body[data-surface="newtab"] {
 }
 
 html[data-design="modernist"] body[data-surface="newtab"] {
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: var(--nt-font-sans);
 }
 
 body[data-surface="newtab"] {
@@ -250,7 +249,8 @@ body[data-surface="newtab"] .main {
   border-radius: 0;
   background: none;
   color: var(--nt-ink);
-  font-size: 0.82rem;
+  font-size: var(--type-meta);
+  line-height: var(--type-meta-line);
   cursor: pointer;
   text-decoration: none;
 }
@@ -300,8 +300,9 @@ body[data-surface="newtab"] .main {
 .planner-row-title {
   overflow: hidden;
   color: var(--nt-ink);
-  font-size: 0.95rem;
-  line-height: 1.35;
+  font-size: var(--type-label);
+  letter-spacing: var(--type-label-track);
+  line-height: var(--type-label-line);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -486,10 +487,10 @@ html[data-theme$="dark"] .task-list .planner-task-row[data-priority="P4"] {
 }
 
 .task-list .planner-row-title {
-  font-size: 19px;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  font-size: var(--type-title);
+  font-weight: var(--weight-regular);
+  line-height: var(--type-title-line);
+  letter-spacing: var(--type-title-track);
   color: var(--nt-ink);
   white-space: normal;
 }
@@ -544,8 +545,8 @@ html[data-theme$="dark"] .task-list .planner-task-row[data-priority="P4"] {
 .task-list .planner-row-meta {
   overflow: hidden;
   color: var(--nt-muted);
-  font-size: 13.5px;
-  line-height: 1.35;
+  font-size: var(--type-meta);
+  line-height: var(--type-meta-line);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -555,7 +556,7 @@ html[data-theme$="dark"] .task-list .planner-task-row[data-priority="P4"] {
   align-items: center;
   gap: 5px;
   color: var(--nt-danger);
-  font-weight: 600;
+  font-weight: var(--weight-strong);
 }
 
 .task-list .planner-meta-overdue svg {
@@ -613,11 +614,11 @@ html[data-theme$="dark"] .task-list .planner-task-row[data-priority="P4"] {
   align-items: center;
   gap: 10px;
   margin: 32px 0 4px;
-  color: var(--nt-muted);
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
+  color: var(--nt-ink);
+  font-size: var(--type-label);
+  font-weight: var(--weight-regular);
+  line-height: var(--type-label-line);
+  letter-spacing: var(--type-label-track);
 }
 
 .task-list > .task-group:first-child {
@@ -625,6 +626,7 @@ html[data-theme$="dark"] .task-list .planner-task-row[data-priority="P4"] {
 }
 
 .task-list .task-group[data-group="overdue"] {
+  font-weight: var(--weight-strong);
   color: var(--nt-danger);
 }
 
@@ -633,43 +635,12 @@ html[data-theme$="dark"] .task-list .planner-task-row[data-priority="P4"] {
   color: var(--nt-paper);
 }
 
-/* Up next (later-dated) rows sit one step down the scale from Today: 17px/500
-   at ~72% ink (meta ~56%), so the tier reads "later" by scale and tone rather
-   than as a disabled copy of a Today row. Rings never fade: a control stays
-   a control. */
-.task-list .task-group[data-group="later"] ~ .planner-task-row .planner-row-title {
-  font-size: 17px;
-  font-weight: 500;
-  color: color-mix(in srgb, var(--nt-ink) 72%, var(--nt-paper));
-}
-
-.task-list .task-group[data-group="later"] ~ .planner-task-row .planner-row-meta {
-  color: color-mix(in srgb, var(--nt-ink) 56%, var(--nt-paper));
-}
-
-/* Dark paper swallows mid greys: the muted tier sits a step higher so the
-   meta clears 3:1 and the titles stay crisp at weight 500. */
-html[data-theme$="dark"] .task-list .task-group[data-group="later"] ~ .planner-task-row .planner-row-title {
-  color: color-mix(in srgb, var(--nt-ink) 76%, var(--nt-paper));
-}
-
-html[data-theme$="dark"] .task-list .task-group[data-group="later"] ~ .planner-task-row .planner-row-meta {
-  color: color-mix(in srgb, var(--nt-ink) 60%, var(--nt-paper));
-}
-
-/* Rings in the muted tier soften by colour (never opacity) so they sit with
-   the grey titles instead of outshining them, and still clear 3:1. */
-.task-list .task-group[data-group="later"] ~ .planner-task-row .planner-check::after {
-  border-color: color-mix(in srgb, var(--task-priority-color) 90%, var(--nt-paper));
-}
-
-/* Dark paper already mutes a 1.5px ring; stepping it further drops P3 under 3:1. */
-html[data-theme$="dark"] .task-list .task-group[data-group="later"] ~ .planner-task-row .planner-check::after {
-  border-color: var(--task-priority-color);
-}
-
-.task-list .task-group[data-group="later"] ~ .planner-task-row:is(:hover, :has(:focus-visible)) .planner-row-title {
-  color: var(--nt-ink);
+/* Up next rows step down the scale (never fade) only beneath a Today or
+   Overdue group; alone, Up next is the primary list and keeps full size. */
+.task-list .task-group:is([data-group="today"], [data-group="overdue"]) ~ .task-group[data-group="later"] ~ .planner-task-row .planner-row-title {
+  font-size: var(--type-title-sm);
+  line-height: var(--type-title-sm-line);
+  letter-spacing: var(--type-title-sm-track);
 }
 
 .task-group-count {
@@ -677,11 +648,11 @@ html[data-theme$="dark"] .task-list .task-group[data-group="later"] ~ .planner-t
   border-radius: 999px;
   background: color-mix(in srgb, var(--nt-ink) 10%, transparent);
   color: var(--nt-ink);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.2;
+  font-size: var(--type-small);
+  font-weight: var(--weight-strong);
+  line-height: var(--type-small-line);
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
+  letter-spacing: var(--type-small-track);
 }
 
 .planner-row-meta,
@@ -689,8 +660,8 @@ html[data-theme$="dark"] .task-list .task-group[data-group="later"] ~ .planner-t
 .preview-empty,
 .planner-empty-copy {
   color: var(--nt-muted);
-  font-size: 0.76rem;
-  line-height: 1.5;
+  font-size: var(--type-meta);
+  line-height: var(--type-meta-line);
 }
 
 .integration-status,
@@ -735,10 +706,11 @@ html[data-theme$="dark"] .task-list .task-group[data-group="later"] ~ .planner-t
 
 .edit-modal-head h2 {
   margin: 0;
-  font-family: "Inter", system-ui, sans-serif;
-  font-size: 20px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  font-family: var(--nt-font-sans);
+  font-size: var(--type-title);
+  line-height: var(--type-title-line);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--type-title-track);
   color: var(--nt-ink);
 }
 
@@ -775,7 +747,8 @@ html[data-theme$="dark"] .task-list .task-group[data-group="later"] ~ .planner-t
 .edit-hint {
   margin-right: auto;
   color: var(--nt-muted);
-  font-size: 12px;
+  font-size: var(--type-small);
+  line-height: var(--type-small-line);
 }
 
 .edit-cancel {
@@ -786,7 +759,8 @@ html[data-theme$="dark"] .task-list .task-group[data-group="later"] ~ .planner-t
   background: none;
   color: var(--nt-muted);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--type-body);
+  line-height: var(--type-body-line);
   cursor: pointer;
 }
 
@@ -803,8 +777,9 @@ html[data-theme$="dark"] .task-list .task-group[data-group="later"] ~ .planner-t
   background: var(--nt-ink);
   color: var(--nt-paper);
   font: inherit;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: var(--type-body);
+  line-height: var(--type-body-line);
+  font-weight: var(--weight-strong);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -830,7 +805,8 @@ html[data-theme$="dark"] .task-list .task-group[data-group="later"] ~ .planner-t
 .form-error {
   margin: 16px 0 0;
   color: var(--nt-danger);
-  font-size: 13px;
+  font-size: var(--type-meta);
+  line-height: var(--type-meta-line);
 }
 
 /* Saved-row flash: hold the wash on briefly after a successful edit. */
@@ -850,7 +826,8 @@ html[data-theme$="dark"] .task-list .task-group[data-group="later"] ~ .planner-t
   border-radius: 8px;
   background: var(--nt-paper);
   color: var(--nt-ink);
-  font-size: 13px;
+  font-size: var(--type-meta);
+  line-height: var(--type-meta-line);
   box-shadow: 0 0 12px var(--nt-shadow);
 }
 
@@ -875,7 +852,8 @@ html[data-theme$="dark"] .task-list .task-group[data-group="later"] ~ .planner-t
   padding: 8px 10px;
   border-radius: 6px;
   color: var(--nt-ink);
-  font-size: 14px;
+  font-size: var(--type-body);
+  line-height: var(--type-body-line);
   cursor: pointer;
 }
 
@@ -902,7 +880,8 @@ html[data-theme$="dark"] .task-list .task-group[data-group="later"] ~ .planner-t
   background: transparent;
   color: var(--nt-ink);
   font: inherit;
-  font-size: 12px;
+  font-size: var(--type-small);
+  line-height: var(--type-small-line);
 }
 
 button.qa-chip {
@@ -917,7 +896,8 @@ button.qa-chip {
 .qa-hint {
   margin: 0;
   color: var(--nt-muted);
-  font-size: 12px;
+  font-size: var(--type-small);
+  line-height: var(--type-small-line);
 }
 
 .task-form p.qa-hint {
@@ -936,7 +916,8 @@ button.qa-chip {
   background: transparent;
   color: var(--nt-ink);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--type-body);
+  line-height: var(--type-body-line);
   cursor: pointer;
 }
 
@@ -969,7 +950,8 @@ button.qa-chip {
   background: transparent;
   color: var(--flag-color, var(--nt-muted));
   font: inherit;
-  font-size: 12px;
+  font-size: var(--type-small);
+  line-height: var(--type-small-line);
   cursor: pointer;
 }
 
@@ -1021,7 +1003,8 @@ button.qa-chip {
   flex-direction: column;
   gap: 8px;
   color: var(--nt-muted);
-  font-size: 13px;
+  font-size: var(--type-meta);
+  line-height: var(--type-meta-line);
 }
 
 .field-input {
@@ -1046,7 +1029,8 @@ button.qa-chip {
   border-radius: 8px;
   background: var(--nt-ink);
   color: var(--nt-paper);
-  font-size: 0.84rem;
+  font-size: var(--type-meta);
+  line-height: var(--type-meta-line);
   cursor: pointer;
   text-decoration: none;
 }
@@ -1091,7 +1075,7 @@ body[data-surface="newtab"] button,
 body[data-surface="newtab"] input,
 body[data-surface="newtab"] select,
 body[data-surface="newtab"] textarea {
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: var(--nt-font-sans);
 }
 
 .sec-head {
@@ -1134,11 +1118,11 @@ body[data-surface="newtab"] textarea {
   align-items: center;
   gap: 10px;
   margin: 0;
-  color: var(--nt-muted);
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
+  color: var(--nt-ink);
+  font-size: var(--type-label);
+  font-weight: var(--weight-regular);
+  line-height: var(--type-label-line);
+  letter-spacing: var(--type-label-track);
 }
 
 .cal-head {
@@ -1280,9 +1264,9 @@ html[data-theme$="dark"] .timeline-now .line {
   border-radius: 6px;
   background: var(--nt-ink, #1f1f1f);
   color: var(--nt-paper, #fafafa);
-  font-family: "Inter", system-ui, sans-serif;
-  font-size: 12px;
-  line-height: 1.35;
+  font-family: var(--nt-font-sans);
+  font-size: var(--type-small);
+  line-height: var(--type-small-line);
   box-shadow: 0 0 8px var(--nt-shadow, rgba(0, 0, 0, 0.08));
   pointer-events: none;
   opacity: 0;
@@ -1408,7 +1392,7 @@ html[data-theme$="dark"] .timeline-now .line {
   width: calc(var(--nt-rail) - 10px);
   transform: translateY(-50%);
   color: var(--nt-muted);
-  font-size: 11px;
+  font-size: var(--type-micro);
   line-height: 1;
   text-align: right;
   font-variant-numeric: tabular-nums;
@@ -1484,9 +1468,9 @@ html[data-theme$="dark"] .timeline-ad {
 
 .timeline-blk .t {
   overflow: hidden;
-  font-size: 12.5px;
-  font-weight: 500;
-  line-height: 1.3;
+  font-size: var(--type-small);
+  font-weight: var(--weight-regular);
+  line-height: var(--type-small-line);
   text-overflow: ellipsis;
   white-space: nowrap;
   opacity: var(--blk-fade, 1);
@@ -1494,8 +1478,8 @@ html[data-theme$="dark"] .timeline-ad {
 
 .timeline-blk .tm {
   overflow: hidden;
-  font-size: 11.5px;
-  line-height: 1.3;
+  font-size: var(--type-micro);
+  line-height: var(--type-micro-line);
   text-overflow: ellipsis;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -1510,7 +1494,7 @@ html[data-theme$="dark"] .timeline-ad {
 }
 
 .timeline-blk.is-current .t {
-  font-weight: 600;
+  font-weight: var(--weight-strong);
 }
 
 .timeline-blk.inline .blk-inner,
@@ -1617,8 +1601,8 @@ html[data-theme$="dark"] .timeline-ad {
   width: calc(var(--nt-rail) - 10px);
   transform: translateY(-50%);
   color: var(--nt-ink);
-  font-size: 11.5px;
-  font-weight: 600;
+  font-size: var(--type-micro);
+  font-weight: var(--weight-strong);
   line-height: 1;
   text-align: right;
   font-variant-numeric: tabular-nums;
@@ -1645,7 +1629,7 @@ html[data-theme$="dark"] .timeline-ad {
   margin: 0;
   padding-right: 10px;
   color: var(--nt-muted);
-  font-size: 11px;
+  font-size: var(--type-micro);
   line-height: 24px;
   text-align: right;
 }
@@ -1673,8 +1657,9 @@ html[data-theme$="dark"] .timeline-ad {
   border-radius: 4px;
   background: var(--bg-soft);
   color: var(--fg, var(--nt-ink));
-  font-size: 12.5px;
-  font-weight: 500;
+  font-size: var(--type-small);
+  line-height: var(--type-small-line);
+  font-weight: var(--weight-regular);
   white-space: nowrap;
 }
 
@@ -1685,8 +1670,9 @@ html[data-theme$="dark"] .timeline-ad {
 
 .timeline-ad .ad-c {
   margin-left: 6px;
-  font-size: 11.5px;
-  font-weight: 400;
+  font-size: var(--type-micro);
+  line-height: var(--type-micro-line);
+  font-weight: var(--weight-regular);
 }
 
 .timeline-ad .icon-action--compact {
@@ -1721,7 +1707,7 @@ html[data-theme$="dark"] .timeline-ad {
   border-radius: 999px;
   background: color-mix(in srgb, var(--nt-ink) 8%, var(--nt-paper));
   color: color-mix(in srgb, var(--nt-ink) 78%, var(--nt-paper));
-  font: 600 11.5px/1.4 "Inter", system-ui, sans-serif;
+  font: var(--weight-strong) var(--type-micro)/var(--type-micro-line) var(--nt-font-sans);
   cursor: pointer;
 }
 
@@ -1755,7 +1741,8 @@ html[data-theme$="dark"] .timeline-ad {
   gap: 10px;
   min-height: 28px;
   color: var(--nt-muted);
-  font-size: 13px;
+  font-size: var(--type-meta);
+  line-height: var(--type-meta-line);
 }
 
 .timeline-unavailable-row .unav-title {
@@ -1776,8 +1763,8 @@ html[data-theme$="dark"] .timeline-ad {
 .integration-status,
 .preview-empty {
   color: var(--nt-muted);
-  font-size: 13px;
-  line-height: 1.5;
+  font-size: var(--type-meta);
+  line-height: var(--type-meta-line);
 }
 
 @media (max-height: 800px) {
@@ -1866,8 +1853,9 @@ html[data-theme$="dark"] .timeline-ad {
   border-radius: 8px;
   background-color: var(--nt-paper);
   color: var(--nt-ink);
-  font-family: "Inter", system-ui, sans-serif;
-  font-size: 14px;
+  font-family: var(--nt-font-sans);
+  font-size: var(--type-body);
+  line-height: var(--type-body-line);
   color-scheme: light;
 }
 
@@ -1963,7 +1951,9 @@ html[data-theme$="dark"] .edit-modal select.field-input {
   background: transparent;
   color: var(--nt-ink);
   font: inherit;
-  font-size: 17px;
+  font-size: var(--type-title-sm);
+  line-height: var(--type-title-sm-line);
+  letter-spacing: var(--type-title-sm-track);
   appearance: none;
   outline: none;
   box-shadow: none;
@@ -2001,8 +1991,8 @@ html[data-theme$="dark"] .edit-modal select.field-input {
   margin: 0;
   padding: 12px 16px 14px;
   color: var(--nt-muted);
-  font-size: 12px;
-  line-height: 1.5;
+  font-size: var(--type-small);
+  line-height: var(--type-small-line);
 }
 
 .quick-add-foot[data-mode="error"] {
@@ -2047,7 +2037,8 @@ html[data-theme$="dark"] .edit-modal select.field-input {
   }
 
   .home-head .clock {
-    font-size: 36px;
+    font-size: var(--type-display-lg);
+    letter-spacing: var(--type-display-lg-track);
   }
 
   .home-side,

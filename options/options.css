@@ -19,9 +19,10 @@ body[data-surface="settings"] {
   min-height: 100vh;
   background: var(--nt-paper);
   color: var(--nt-ink);
-  font-family: "Inter", system-ui, sans-serif;
-  font-size: 15px;
-  line-height: 1.45;
+  font-family: var(--nt-font-sans);
+  font-size: var(--type-label);
+  letter-spacing: var(--type-label-track);
+  line-height: var(--type-label-line);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -33,9 +34,10 @@ body[data-surface="settings"] {
 
 .settings-title {
   margin: 0 0 48px;
-  font-size: 24px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-size: var(--type-heading);
+  line-height: var(--type-heading-line);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--type-heading-track);
   color: var(--nt-ink);
 }
 
@@ -53,15 +55,16 @@ body[data-surface="settings"] {
 .st-label {
   margin: 0;
   color: var(--nt-muted);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-size: var(--type-meta);
+  line-height: var(--type-meta-line);
+  font-weight: var(--weight-strong);
 }
 
 .st-saved {
   margin: 0;
   color: var(--nt-muted);
-  font-size: 13px;
+  font-size: var(--type-meta);
+  line-height: var(--type-meta-line);
   min-height: 18px;
 }
 
@@ -102,7 +105,7 @@ body[data-surface="settings"] {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-weight: 500;
+  font-weight: var(--weight-strong);
   color: var(--nt-ink);
 }
 
@@ -124,7 +127,8 @@ body[data-surface="settings"] {
 .st-account {
   overflow: hidden;
   color: var(--nt-muted);
-  font-size: 13px;
+  font-size: var(--type-meta);
+  line-height: var(--type-meta-line);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -132,7 +136,8 @@ body[data-surface="settings"] {
 .st-hint {
   margin: 2px 0 0;
   color: var(--nt-muted);
-  font-size: 13px;
+  font-size: var(--type-meta);
+  line-height: var(--type-meta-line);
 }
 
 .st-hint[hidden] {
@@ -151,8 +156,9 @@ body[data-surface="settings"] {
   background: transparent;
   color: var(--nt-ink);
   font: inherit;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: var(--type-body);
+  line-height: var(--type-body-line);
+  font-weight: var(--weight-strong);
   cursor: pointer;
 }
 
@@ -193,7 +199,8 @@ body[data-surface="settings"] {
   margin: 0 0 4px;
   padding: 0;
   color: var(--nt-muted);
-  font-size: 13px;
+  font-size: var(--type-meta);
+  line-height: var(--type-meta-line);
 }
 
 .st-cal {
@@ -274,9 +281,9 @@ html[data-theme$="dark"] .st-cal-dot {
   display: block;
   margin-top: 1px;
   color: var(--nt-muted);
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 1.4;
+  font-size: var(--type-meta);
+  font-weight: var(--weight-regular);
+  line-height: var(--type-meta-line);
 }
 
 .st-switch-row:has(.st-desc) {
@@ -360,8 +367,9 @@ html[data-theme$="dark"] .st-cal-dot {
   background: transparent;
   color: var(--nt-muted);
   font: inherit;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: var(--type-body);
+  line-height: var(--type-body-line);
+  font-weight: var(--weight-strong);
   cursor: pointer;
 }
 

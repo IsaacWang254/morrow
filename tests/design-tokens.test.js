@@ -36,9 +36,14 @@ assert.match(
   'nt-tokens.css must reference the bundled Inter files'
 );
 assert.match(
+  ntTokens,
+  /--nt-font-sans: "Inter", system-ui, sans-serif;/,
+  'the shared tokens must name the Inter family once'
+);
+assert.match(
   read('../newtab/newtab.css') + read('../options/options.css'),
-  /font-family: "Inter", system-ui, sans-serif/,
-  'the surfaces must resolve the Inter family'
+  /font-family: var\(--nt-font-sans\)/,
+  'the surfaces must resolve the family through --nt-font-sans'
 );
 
 // NK57 was tried and reverted; the variable face reads better at these sizes.

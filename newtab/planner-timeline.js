@@ -113,8 +113,8 @@ function textWidth(text, font) {
   return measureCtx.measureText(text).width;
 }
 
-const TITLE_FONT = '500 12.5px Inter, sans-serif';
-const TIME_FONT = '11.5px Inter, sans-serif';
+const TITLE_FONT = '12px Inter, sans-serif';
+const TIME_FONT = '11px Inter, sans-serif';
 const BLOCK_PAD = 13;   // 7px left + 6px right padding
 const OPEN_RESERVE = 26; // top-right Open slot on inline blocks
 
